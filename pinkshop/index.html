@@ -1,0 +1,1693 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PinkShop - Redefining E-Commerce with Innovation & Passion</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        .gradient-bg { background: linear-gradient(135deg, #ec4899, #f97316, #8b5cf6); }
+        .glass-effect { backdrop-filter: blur(10px); background: rgba(255, 255, 255, 0.1); }
+        .hover-scale { transition: transform 0.3s ease; }
+        .hover-scale:hover { transform: scale(1.05); }
+        .floating { animation: floating 3s ease-in-out infinite; }
+        @keyframes floating {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+        .dark-mode { background: #1a1a1a; color: #ffffff; }
+        .dark-mode .bg-white { background: #2d2d2d !important; }
+        .dark-mode .text-gray-800 { color: #ffffff !important; }
+        .dark-mode .text-gray-600 { color: #cccccc !important; }
+        .dark-mode .border-gray-200 { border-color: #404040 !important; }
+    </style>
+</head>
+<body class="font-sans transition-all duration-300" id="body">
+    <!-- Header -->
+    <header class="bg-white shadow-lg sticky top-0 z-50 transition-all duration-300">
+        <div class="container mx-auto px-4 py-3">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center space-x-4">
+                    <div class="text-3xl font-bold gradient-bg bg-clip-text text-transparent">
+                        🛍️ Buyzoon
+                    </div>
+                </div>
+                
+                <!-- Search Bar -->
+                <div class="hidden md:flex flex-1 max-w-2xl mx-8">
+                    <div class="relative w-full">
+                        <input type="text" placeholder="Search products, brands, categories..." 
+                               class="w-full px-4 py-2 border-2 border-pink-200 rounded-l-lg focus:outline-none focus:border-pink-500">
+                        <button class="bg-pink-500 text-white px-6 py-2 rounded-r-lg hover:bg-pink-600 transition-colors">
+                            <i class="fas fa-search"></i>
+                        </button>
+                        <button class="absolute right-16 top-2 text-pink-500 hover:text-pink-700" onclick="startVoiceSearch()">
+                            <i class="fas fa-microphone"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Header Actions -->
+                <div class="flex items-center space-x-4">
+                    <button onclick="toggleDarkMode()" class="p-2 rounded-full hover:bg-gray-100 transition-colors">
+                        <i class="fas fa-moon text-gray-600" id="theme-icon"></i>
+                    </button>
+                    <button onclick="showSettingsModal()" class="p-2 rounded-full hover:bg-gray-100 transition-colors">
+                        <i class="fas fa-cog text-gray-600"></i>
+                    </button>
+                    <div class="relative">
+                        <button class="p-2 rounded-full hover:bg-gray-100 transition-colors">
+                            <i class="fas fa-heart text-gray-600"></i>
+                            <span class="absolute -top-1 -right-1 bg-pink-500 text-white text-xs rounded-full w-5 h-5 flex items-center justify-center">3</span>
+                        </button>
+                    </div>
+                    <div class="relative">
+                        <button class="p-2 rounded-full hover:bg-gray-100 transition-colors" onclick="toggleCart()">
+                            <i class="fas fa-shopping-cart text-gray-600"></i>
+                            <span class="absolute -top-1 -right-1 bg-pink-500 text-white text-xs rounded-full w-5 h-5 flex items-center justify-center" id="cart-count">0</span>
+                        </button>
+                    </div>
+                    <button onclick="showAuthModal('login')" class="bg-pink-500 text-white px-4 py-2 rounded-lg hover:bg-pink-600 transition-colors">
+                        Login
+                    </button>
+                    <button onclick="showAuthModal('signup')" class="bg-gray-500 text-white px-4 py-2 rounded-lg hover:bg-gray-600 transition-colors ml-2">
+                        Sign Up
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Navigation -->
+    <nav class="bg-gray-50 border-b transition-all duration-300">
+        <div class="container mx-auto px-4">
+            <div class="flex items-center space-x-8 py-3 overflow-x-auto">
+                <a href="#" class="text-gray-700 hover:text-pink-500 whitespace-nowrap font-medium">Electronics</a>
+                <a href="#" class="text-gray-700 hover:text-pink-500 whitespace-nowrap font-medium">Fashion</a>
+                <a href="#" class="text-gray-700 hover:text-pink-500 whitespace-nowrap font-medium">Home & Kitchen</a>
+                <a href="#" class="text-gray-700 hover:text-pink-500 whitespace-nowrap font-medium">Beauty</a>
+                <a href="#" class="text-gray-700 hover:text-pink-500 whitespace-nowrap font-medium">Sports</a>
+                <a href="#" class="text-gray-700 hover:text-pink-500 whitespace-nowrap font-medium">Books</a>
+                <a href="#" class="text-gray-700 hover:text-pink-500 whitespace-nowrap font-medium">Local Artisans</a>
+                <a href="#" onclick="showTeamPage()" class="text-gray-700 hover:text-pink-500 whitespace-nowrap font-medium">Our Team</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="gradient-bg text-white py-20">
+        <div class="container mx-auto px-4 text-center">
+            <h1 class="text-5xl md:text-7xl font-bold mb-6 floating">
+                🚀 Buyzoon
+            </h1>
+            <p class="text-xl md:text-2xl mb-8 max-w-3xl mx-auto">
+                Redefining E-Commerce with Innovation & Passion
+            </p>
+            <p class="text-lg mb-8 max-w-2xl mx-auto opacity-90">
+                Where shopping meets trust, innovation meets experience, and startups meet global recognition
+            </p>
+            <button class="bg-white text-pink-500 px-8 py-4 rounded-lg text-lg font-semibold hover:bg-gray-100 transition-colors hover-scale">
+                Start Shopping Now
+            </button>
+        </div>
+    </section>
+
+    <!-- Filters & Products Section -->
+    <section class="py-12 bg-gray-50 transition-all duration-300">
+        <div class="container mx-auto px-4">
+            <div class="flex flex-col lg:flex-row gap-8">
+                <!-- Filters Sidebar -->
+                <div class="lg:w-1/4">
+                    <div class="bg-white p-6 rounded-lg shadow-md">
+                        <h3 class="text-xl font-bold mb-4 text-gray-800">Filters</h3>
+                        
+                        <!-- Price Range -->
+                        <div class="mb-6">
+                            <h4 class="font-semibold mb-3 text-gray-700">Price Range</h4>
+                            <div class="space-y-2">
+                                <label class="flex items-center">
+                                    <input type="checkbox" class="mr-2" onchange="applyFilters()" data-filter="price" data-value="0-500"> Under ₹500
+                                </label>
+                                <label class="flex items-center">
+                                    <input type="checkbox" class="mr-2" onchange="applyFilters()" data-filter="price" data-value="500-1000"> ₹500 - ₹1000
+                                </label>
+                                <label class="flex items-center">
+                                    <input type="checkbox" class="mr-2" onchange="applyFilters()" data-filter="price" data-value="1000-5000"> ₹1000 - ₹5000
+                                </label>
+                                <label class="flex items-center">
+                                    <input type="checkbox" class="mr-2" onchange="applyFilters()" data-filter="price" data-value="5000-999999"> Above ₹5000
+                                </label>
+                            </div>
+                        </div>
+
+                        <!-- Category -->
+                        <div class="mb-6">
+                            <h4 class="font-semibold mb-3 text-gray-700">Category</h4>
+                            <div class="space-y-2">
+                                <label class="flex items-center">
+                                    <input type="checkbox" class="mr-2" onchange="applyFilters()" data-filter="category" data-value="Electronics"> Electronics
+                                </label>
+                                <label class="flex items-center">
+                                    <input type="checkbox" class="mr-2" onchange="applyFilters()" data-filter="category" data-value="Fashion"> Fashion
+                                </label>
+                                <label class="flex items-center">
+                                    <input type="checkbox" class="mr-2" onchange="applyFilters()" data-filter="category" data-value="Beauty"> Beauty
+                                </label>
+                                <label class="flex items-center">
+                                    <input type="checkbox" class="mr-2" onchange="applyFilters()" data-filter="category" data-value="Local Artisan"> Local Artisan
+                                </label>
+                                <label class="flex items-center">
+                                    <input type="checkbox" class="mr-2" onchange="applyFilters()" data-filter="category" data-value="Sports"> Sports
+                                </label>
+                                <label class="flex items-center">
+                                    <input type="checkbox" class="mr-2" onchange="applyFilters()" data-filter="category" data-value="Home & Kitchen"> Home & Kitchen
+                                </label>
+                            </div>
+                        </div>
+
+                        <!-- Rating -->
+                        <div class="mb-6">
+                            <h4 class="font-semibold mb-3 text-gray-700">Customer Rating</h4>
+                            <div class="space-y-2">
+                                <label class="flex items-center">
+                                    <input type="checkbox" class="mr-2" onchange="applyFilters()" data-filter="rating" data-value="5"> 
+                                    <span class="text-yellow-500">★★★★★</span> & above
+                                </label>
+                                <label class="flex items-center">
+                                    <input type="checkbox" class="mr-2" onchange="applyFilters()" data-filter="rating" data-value="4"> 
+                                    <span class="text-yellow-500">★★★★</span> & above
+                                </label>
+                                <label class="flex items-center">
+                                    <input type="checkbox" class="mr-2" onchange="applyFilters()" data-filter="rating" data-value="3"> 
+                                    <span class="text-yellow-500">★★★</span> & above
+                                </label>
+                            </div>
+                        </div>
+
+                        <!-- Delivery -->
+                        <div class="mb-6">
+                            <h4 class="font-semibold mb-3 text-gray-700">Delivery Options</h4>
+                            <div class="space-y-2">
+                                <label class="flex items-center">
+                                    <input type="checkbox" class="mr-2"> Same Day Delivery
+                                </label>
+                                <label class="flex items-center">
+                                    <input type="checkbox" class="mr-2"> Next Day Delivery
+                                </label>
+                                <label class="flex items-center">
+                                    <input type="checkbox" class="mr-2"> Cash on Delivery
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Products Grid -->
+                <div class="lg:w-3/4">
+                    <div class="flex justify-between items-center mb-6">
+                        <h2 class="text-2xl font-bold text-gray-800">Trending Products</h2>
+                        <select class="border border-gray-300 rounded-lg px-4 py-2">
+                            <option>Sort by: Popularity</option>
+                            <option>Price: Low to High</option>
+                            <option>Price: High to Low</option>
+                            <option>Customer Rating</option>
+                            <option>Newest First</option>
+                        </select>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" id="products-grid">
+                        <!-- Products will be loaded here -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Founder Section -->
+    <section class="py-16 bg-gradient-to-br from-pink-50 to-purple-50 transition-all duration-300">
+        <div class="container mx-auto px-4">
+            <div class="max-w-4xl mx-auto text-center">
+                <div class="w-32 h-32 bg-gradient-to-br from-pink-500 to-purple-600 rounded-full mx-auto mb-6 flex items-center justify-center text-white text-4xl font-bold shadow-2xl">
+                    RK
+                </div>
+                <h2 class="text-4xl font-bold text-gray-800 mb-4">Rahul Kumar</h2>
+                <p class="text-2xl text-pink-600 font-semibold mb-6">Founder & CEO</p>
+                <p class="text-lg text-gray-700 leading-relaxed max-w-3xl mx-auto">
+                    Visionary entrepreneur with a passion for revolutionizing e-commerce through innovation and technology. Rahul brings strategic leadership and innovative thinking to PinkShop, driving the company's mission to create a future-ready platform that seamlessly combines cutting-edge technology with exceptional user experience. His entrepreneurial journey spans multiple successful ventures in the tech industry, making him a recognized leader in digital transformation and startup ecosystem development.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Team Section -->
+    <section class="py-16 bg-white transition-all duration-300">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12">
+                <h2 class="text-4xl font-bold text-gray-800 mb-4">Our Board of Entrepreneurship</h2>
+                <p class="text-xl text-gray-600 max-w-3xl mx-auto">
+                    Meet the dedicated team of experts and visionaries who contribute their specialized knowledge to shape PinkShop's revolutionary e-commerce journey
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-12">
+                <!-- Rohit Kumar - Tech & Development Advisor -->
+                <div class="bg-gradient-to-br from-blue-50 to-cyan-50 p-8 rounded-xl shadow-lg hover-scale">
+                    <div class="flex items-start space-x-6">
+                        <div class="w-20 h-20 bg-gradient-to-br from-blue-500 to-cyan-600 rounded-full flex items-center justify-center text-white text-xl font-bold flex-shrink-0">
+                            RK
+                        </div>
+                        <div class="flex-1">
+                            <h3 class="text-2xl font-bold text-gray-800 mb-2">Rohit Kumar</h3>
+                            <p class="text-blue-600 font-semibold mb-4">Tech & Development Advisor</p>
+                            <p class="text-gray-600 leading-relaxed">
+                                Technology architect and full-stack development expert with over 8 years of experience in building scalable e-commerce platforms. Rohit leads PinkShop's technical innovation, overseeing AI integration, security implementations, and ensuring robust architecture that can handle millions of transactions seamlessly. His expertise in cloud computing, microservices, and modern development frameworks drives our technological excellence.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Juhi Kumari - Creative & Marketing Strategist -->
+                <div class="bg-gradient-to-br from-rose-50 to-pink-50 p-8 rounded-xl shadow-lg hover-scale">
+                    <div class="flex items-start space-x-6">
+                        <div class="w-20 h-20 bg-gradient-to-br from-rose-500 to-pink-600 rounded-full flex items-center justify-center text-white text-xl font-bold flex-shrink-0">
+                            JK
+                        </div>
+                        <div class="flex-1">
+                            <h3 class="text-2xl font-bold text-gray-800 mb-2">Juhi Kumari</h3>
+                            <p class="text-rose-600 font-semibold mb-4">Creative & Marketing Strategist</p>
+                            <p class="text-gray-600 leading-relaxed">
+                                Creative powerhouse with expertise in digital marketing, brand building, and customer engagement strategies. Juhi crafts PinkShop's brand identity and marketing campaigns, focusing on creating emotional connections with customers through innovative storytelling and data-driven marketing approaches. Her creative vision and strategic thinking help position PinkShop as a market leader in the competitive e-commerce landscape.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Chandra Shekhar - Operations & Business Growth Partner -->
+                <div class="bg-gradient-to-br from-green-50 to-emerald-50 p-8 rounded-xl shadow-lg hover-scale">
+                    <div class="flex items-start space-x-6">
+                        <div class="w-20 h-20 bg-gradient-to-br from-green-500 to-emerald-600 rounded-full flex items-center justify-center text-white text-xl font-bold flex-shrink-0">
+                            CS
+                        </div>
+                        <div class="flex-1">
+                            <h3 class="text-2xl font-bold text-gray-800 mb-2">Chandra Shekhar</h3>
+                            <p class="text-green-600 font-semibold mb-4">Operations & Business Growth Partner</p>
+                            <p class="text-gray-600 leading-relaxed">
+                                Operations excellence expert with proven track record in scaling businesses and optimizing supply chain management. Chandra ensures PinkShop's operational efficiency, vendor relationships, and business growth strategies, focusing on sustainable expansion and customer satisfaction through streamlined processes. His strategic approach to operations management enables PinkShop to deliver exceptional service quality consistently.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Ravi Kumar - Financial & Investment Advisor -->
+                <div class="bg-gradient-to-br from-amber-50 to-orange-50 p-8 rounded-xl shadow-lg hover-scale">
+                    <div class="flex items-start space-x-6">
+                        <div class="w-20 h-20 bg-gradient-to-br from-amber-500 to-orange-600 rounded-full flex items-center justify-center text-white text-xl font-bold flex-shrink-0">
+                            RV
+                        </div>
+                        <div class="flex-1">
+                            <h3 class="text-2xl font-bold text-gray-800 mb-2">Ravi Kumar</h3>
+                            <p class="text-amber-600 font-semibold mb-4">Financial & Investment Advisor</p>
+                            <p class="text-gray-600 leading-relaxed">
+                                Financial strategist and investment expert with deep understanding of startup funding and financial planning. Ravi manages PinkShop's financial health, investor relations, and funding strategies, ensuring sustainable growth while maintaining fiscal responsibility and transparency in all financial operations. His expertise in venture capital and financial modeling guides PinkShop's strategic financial decisions.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            Sonu paswan - Separate Section -->
+         <div class="mt-16">
+                <div class="bg-gradient-to-br from-purple-50 to-indigo-50 p-8 rounded-xl shadow-lg hover-scale max-w-4xl mx-auto">
+                    <div class="flex items-start space-x-8">
+                        <div class="w-24 h-24 bg-gradient-to-br from-purple-500 to-indigo-600 rounded-full flex items-center justify-center text-white text-2xl font-bold flex-shrink-0">
+                            SK
+                        </div>
+                        <div class="flex-1">
+                            <h3 class="text-3xl font-bold text-gray-800 mb-3">Sonu kumar paswan</h3>
+                            <p class="text-purple-600 font-semibold text-xl mb-6">Customer Experience & Outreach Manager</p>
+                            <p class="text-gray-600 leading-relaxed text-lg">
+                                Customer experience specialist dedicated to creating exceptional user journeys and building strong community relationships. Sonu leads PinkShop's customer support, feedback systems, and outreach programs, ensuring every customer interaction reflects our commitment to excellence and innovation. His customer-centric approach and deep understanding of user behavior help PinkShop maintain industry-leading customer satisfaction rates and build lasting relationships with our community.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="py-16 bg-gray-50 transition-all duration-300">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12">
+                <h2 class="text-4xl font-bold text-gray-800 mb-4">Why Choose PinkShop?</h2>
+                <p class="text-xl text-gray-600">Innovation meets experience in every feature</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <div class="bg-white p-6 rounded-lg shadow-md hover-scale">
+                    <div class="text-3xl mb-4">🤖</div>
+                    <h3 class="text-xl font-bold mb-3 text-gray-800">AI-Powered Recommendations</h3>
+                    <p class="text-gray-600">Smart algorithms learn your preferences to suggest products you'll love</p>
+                </div>
+
+                <div class="bg-white p-6 rounded-lg shadow-md hover-scale">
+                    <div class="text-3xl mb-4">🔒</div>
+                    <h3 class="text-xl font-bold mb-3 text-gray-800">Secure Payments</h3>
+                    <p class="text-gray-600">Multiple payment options with advanced fraud detection and security</p>
+                </div>
+
+                <div class="bg-white p-6 rounded-lg shadow-md hover-scale">
+                    <div class="text-3xl mb-4">🚚</div>
+                    <h3 class="text-xl font-bold mb-3 text-gray-800">Fast Delivery</h3>
+                    <p class="text-gray-600">Same-day and next-day delivery with real-time tracking</p>
+                </div>
+
+                <div class="bg-white p-6 rounded-lg shadow-md hover-scale">
+                    <div class="text-3xl mb-4">🎯</div>
+                    <h3 class="text-xl font-bold mb-3 text-gray-800">AR Try-On</h3>
+                    <p class="text-gray-600">Virtual try-on for clothes, glasses, and accessories</p>
+                </div>
+
+                <div class="bg-white p-6 rounded-lg shadow-md hover-scale">
+                    <div class="text-3xl mb-4">💬</div>
+                    <h3 class="text-xl font-bold mb-3 text-gray-800">Smart Chatbot</h3>
+                    <p class="text-gray-600">24/7 AI assistant and voice search capabilities</p>
+                </div>
+
+                <div class="bg-white p-6 rounded-lg shadow-md hover-scale">
+                    <div class="text-3xl mb-4">🌱</div>
+                    <h3 class="text-xl font-bold mb-3 text-gray-800">Eco-Friendly</h3>
+                    <p class="text-gray-600">Sustainable packaging and support for local artisans</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Authentication Modal -->
+    <div id="auth-modal" class="fixed inset-0 bg-black bg-opacity-50 hidden z-50 flex items-center justify-center">
+        <div class="bg-white rounded-lg p-8 max-w-md w-full mx-4">
+            <div class="flex justify-between items-center mb-6">
+                <h2 id="auth-title" class="text-2xl font-bold text-gray-800">Login</h2>
+                <button onclick="closeAuthModal()" class="text-gray-500 hover:text-gray-700">
+                    <i class="fas fa-times text-xl"></i>
+                </button>
+            </div>
+            
+            <!-- Login Form -->
+            <div id="login-form">
+                <form onsubmit="handleLogin(event)">
+                    <div class="mb-4">
+                        <label class="block text-gray-700 text-sm font-bold mb-2">Email or Mobile</label>
+                        <input type="text" required class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:border-pink-500">
+                    </div>
+                    <div class="mb-6">
+                        <label class="block text-gray-700 text-sm font-bold mb-2">Password</label>
+                        <input type="password" required class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:border-pink-500">
+                    </div>
+                    <button type="submit" class="w-full bg-pink-500 text-white py-2 rounded-lg hover:bg-pink-600 transition-colors font-semibold">
+                        Login
+                    </button>
+                </form>
+                <p class="text-center mt-4 text-gray-600">
+                    Don't have an account? 
+                    <button onclick="showAuthModal('signup')" class="text-pink-500 hover:text-pink-700 font-semibold">Sign Up</button>
+                </p>
+            </div>
+            
+            <!-- Signup Form -->
+            <div id="signup-form" class="hidden">
+                <form onsubmit="handleSignup(event)">
+                    <div class="mb-4">
+                        <label class="block text-gray-700 text-sm font-bold mb-2">Full Name</label>
+                        <input type="text" required class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:border-pink-500">
+                    </div>
+                    <div class="mb-4">
+                        <label class="block text-gray-700 text-sm font-bold mb-2">Email</label>
+                        <input type="email" required class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:border-pink-500">
+                    </div>
+                    <div class="mb-4">
+                        <label class="block text-gray-700 text-sm font-bold mb-2">Mobile Number</label>
+                        <input type="tel" required class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:border-pink-500">
+                    </div>
+                    <div class="mb-6">
+                        <label class="block text-gray-700 text-sm font-bold mb-2">Password</label>
+                        <input type="password" required class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:border-pink-500">
+                    </div>
+                    <button type="submit" class="w-full bg-pink-500 text-white py-2 rounded-lg hover:bg-pink-600 transition-colors font-semibold">
+                        Sign Up
+                    </button>
+                </form>
+                <p class="text-center mt-4 text-gray-600">
+                    Already have an account? 
+                    <button onclick="showAuthModal('login')" class="text-pink-500 hover:text-pink-700 font-semibold">Login</button>
+                </p>
+            </div>
+            
+            <!-- OTP Verification -->
+            <div id="otp-form" class="hidden">
+                <p class="text-gray-600 mb-4">Enter the OTP sent to your mobile number</p>
+                <form onsubmit="handleOTP(event)">
+                    <div class="mb-4">
+                        <label class="block text-gray-700 text-sm font-bold mb-2">OTP</label>
+                        <input type="text" maxlength="6" required class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:border-pink-500 text-center text-2xl">
+                    </div>
+                    <button type="submit" class="w-full bg-pink-500 text-white py-2 rounded-lg hover:bg-pink-600 transition-colors font-semibold">
+                        Verify OTP
+                    </button>
+                </form>
+                <p class="text-center mt-4 text-gray-600">
+                    Didn't receive OTP? 
+                    <button onclick="resendOTP()" class="text-pink-500 hover:text-pink-700 font-semibold">Resend</button>
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Settings Modal -->
+    <div id="settings-modal" class="fixed inset-0 bg-black bg-opacity-50 hidden z-50 flex items-center justify-center">
+        <div class="bg-white rounded-lg p-8 max-w-2xl w-full mx-4 max-h-96 overflow-y-auto">
+            <div class="flex justify-between items-center mb-6">
+                <h2 class="text-2xl font-bold text-gray-800">Settings</h2>
+                <button onclick="closeSettingsModal()" class="text-gray-500 hover:text-gray-700">
+                    <i class="fas fa-times text-xl"></i>
+                </button>
+            </div>
+            
+            <div class="space-y-6">
+                <!-- Account Settings -->
+                <div class="border-b pb-4">
+                    <h3 class="text-lg font-semibold mb-3">Account Settings</h3>
+                    <div class="space-y-2">
+                        <button class="w-full text-left p-3 hover:bg-gray-50 rounded-lg">
+                            <i class="fas fa-user mr-3"></i> Profile Information
+                        </button>
+                        <button class="w-full text-left p-3 hover:bg-gray-50 rounded-lg">
+                            <i class="fas fa-lock mr-3"></i> Change Password
+                        </button>
+                        <button class="w-full text-left p-3 hover:bg-gray-50 rounded-lg">
+                            <i class="fas fa-phone mr-3"></i> Mobile Number
+                        </button>
+                        <button class="w-full text-left p-3 hover:bg-gray-50 rounded-lg">
+                            <i class="fas fa-envelope mr-3"></i> Email Settings
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Privacy & Security -->
+                <div class="border-b pb-4">
+                    <h3 class="text-lg font-semibold mb-3">Privacy & Security</h3>
+                    <div class="space-y-2">
+                        <button class="w-full text-left p-3 hover:bg-gray-50 rounded-lg">
+                            <i class="fas fa-shield-alt mr-3"></i> Two-Factor Authentication
+                        </button>
+                        <button class="w-full text-left p-3 hover:bg-gray-50 rounded-lg">
+                            <i class="fas fa-eye mr-3"></i> Privacy Settings
+                        </button>
+                        <button class="w-full text-left p-3 hover:bg-gray-50 rounded-lg">
+                            <i class="fas fa-history mr-3"></i> Login History
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Notifications -->
+                <div class="border-b pb-4">
+                    <h3 class="text-lg font-semibold mb-3">Notifications</h3>
+                    <div class="space-y-2">
+                        <div class="flex justify-between items-center p-3">
+                            <span><i class="fas fa-bell mr-3"></i> Push Notifications</span>
+                            <input type="checkbox" checked class="toggle">
+                        </div>
+                        <div class="flex justify-between items-center p-3">
+                            <span><i class="fas fa-envelope mr-3"></i> Email Notifications</span>
+                            <input type="checkbox" checked class="toggle">
+                        </div>
+                        <div class="flex justify-between items-center p-3">
+                            <span><i class="fas fa-sms mr-3"></i> SMS Notifications</span>
+                            <input type="checkbox" class="toggle">
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- App Preferences -->
+                <div>
+                    <h3 class="text-lg font-semibold mb-3">App Preferences</h3>
+                    <div class="space-y-2">
+                        <div class="flex justify-between items-center p-3">
+                            <span><i class="fas fa-moon mr-3"></i> Dark Mode</span>
+                            <input type="checkbox" class="toggle" onchange="toggleDarkMode()">
+                        </div>
+                        <button class="w-full text-left p-3 hover:bg-gray-50 rounded-lg">
+                            <i class="fas fa-language mr-3"></i> Language Settings
+                        </button>
+                        <button class="w-full text-left p-3 hover:bg-gray-50 rounded-lg">
+                            <i class="fas fa-map-marker-alt mr-3"></i> Location Settings
+                        </button>
+                        <button class="w-full text-left p-3 hover:bg-gray-50 rounded-lg">
+                            <i class="fas fa-credit-card mr-3"></i> Payment Methods
+                        </button>
+                        <button class="w-full text-left p-3 hover:bg-gray-50 rounded-lg">
+                            <i class="fas fa-truck mr-3"></i> Delivery Preferences
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Product View Modal -->
+    <div id="product-modal" class="fixed inset-0 bg-black bg-opacity-50 hidden z-50 flex items-center justify-center">
+        <div class="bg-white rounded-lg p-8 max-w-4xl w-full mx-4 max-h-96 overflow-y-auto">
+            <div class="flex justify-between items-center mb-6">
+                <h2 id="product-modal-title" class="text-2xl font-bold text-gray-800">Product Details</h2>
+                <button onclick="closeProductModal()" class="text-gray-500 hover:text-gray-700">
+                    <i class="fas fa-times text-xl"></i>
+                </button>
+            </div>
+            
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                <!-- Image Gallery -->
+                <div>
+                    <!-- Main Image with Zoom -->
+                    <div class="relative mb-4 overflow-hidden rounded-lg border-2 border-gray-200">
+                        <img id="main-product-image" src="" alt="" class="w-full h-96 object-cover cursor-zoom-in transition-transform duration-300" onclick="zoomImage(this)">
+                        <div class="absolute top-2 right-2 bg-black bg-opacity-50 text-white px-2 py-1 rounded text-xs">
+                            <i class="fas fa-search-plus mr-1"></i> Click to Zoom
+                        </div>
+                    </div>
+                    
+                    <!-- Thumbnail Images -->
+                    <div class="grid grid-cols-5 gap-2" id="product-thumbnails">
+                        <!-- Thumbnails will be loaded here -->
+                    </div>
+                </div>
+                
+                <!-- Product Details -->
+                <div id="product-details">
+                    <!-- Product details will be loaded here -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Image Zoom Modal -->
+    <div id="zoom-modal" class="fixed inset-0 bg-black bg-opacity-90 hidden z-60 flex items-center justify-center">
+        <div class="relative max-w-full max-h-full">
+            <button onclick="closeZoomModal()" class="absolute top-4 right-4 text-white text-2xl hover:text-gray-300 z-10">
+                <i class="fas fa-times"></i>
+            </button>
+            <img id="zoomed-image" src="" alt="" class="max-w-full max-h-full object-contain">
+            <div class="absolute bottom-4 left-1/2 transform -translate-x-1/2 text-white text-sm bg-black bg-opacity-50 px-4 py-2 rounded">
+                Use mouse wheel to zoom • Click and drag to pan
+            </div>
+        </div>
+    </div>
+
+    <!-- Team Page Modal -->
+    <div id="team-modal" class="fixed inset-0 bg-black bg-opacity-50 hidden z-50 flex items-center justify-center">
+        <div class="bg-white rounded-lg max-w-6xl w-full mx-4 max-h-screen overflow-y-auto">
+            <div class="sticky top-0 bg-white border-b p-6 flex justify-between items-center">
+                <h2 class="text-3xl font-bold text-gray-800">Meet Our Amazing Team</h2>
+                <button onclick="closeTeamModal()" class="text-gray-500 hover:text-gray-700">
+                    <i class="fas fa-times text-2xl"></i>
+                </button>
+            </div>
+            
+            <div class="p-8">
+                <!-- Founder Section -->
+                <div class="mb-16">
+                    <h3 class="text-2xl font-bold text-pink-600 mb-8 text-center">🚀 Founder & Visionary Leader</h3>
+                    <div class="bg-gradient-to-br from-pink-50 to-purple-50 p-8 rounded-xl shadow-lg">
+                        <div class="flex flex-col lg:flex-row items-center lg:items-start space-y-6 lg:space-y-0 lg:space-x-8">
+                            <div class="w-40 h-40 bg-gradient-to-br from-pink-500 to-purple-600 rounded-full flex items-center justify-center text-white text-4xl font-bold shadow-2xl flex-shrink-0">
+                                RK
+                            </div>
+                            <div class="flex-1 text-center lg:text-left">
+                                <h4 class="text-3xl font-bold text-gray-800 mb-2">Rahul Kumar</h4>
+                                <p class="text-xl text-pink-600 font-semibold mb-4">Founder & CEO</p>
+                                
+                                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+                                    <div>
+                                        <h5 class="font-bold text-gray-700 mb-2">🎯 Vision</h5>
+                                        <p class="text-gray-600 text-sm">To revolutionize e-commerce by creating a platform that seamlessly blends cutting-edge technology with exceptional user experience, making online shopping more intuitive, secure, and enjoyable for everyone.</p>
+                                    </div>
+                                    <div>
+                                        <h5 class="font-bold text-gray-700 mb-2">🌟 Mission</h5>
+                                        <p class="text-gray-600 text-sm">Building a future-ready e-commerce ecosystem that empowers both customers and sellers through innovation, trust, and sustainable growth while supporting local artisans and small businesses.</p>
+                                    </div>
+                                </div>
+                                
+                                <div class="mb-6">
+                                    <h5 class="font-bold text-gray-700 mb-2">💼 Professional Journey</h5>
+                                    <p class="text-gray-600 text-sm leading-relaxed">Visionary entrepreneur with over 10 years of experience in the tech industry. Previously founded two successful startups in the fintech and edtech sectors. Holds an MBA from IIM and B.Tech from IIT. Recognized as "Young Entrepreneur of the Year" by multiple industry bodies.</p>
+                                </div>
+                                
+                                <div>
+                                    <h5 class="font-bold text-gray-700 mb-2">🏆 Key Achievements</h5>
+                                    <div class="grid grid-cols-2 gap-2 text-sm text-gray-600">
+                                        <div>• Founded 3 successful startups</div>
+                                        <div>• Raised $50M+ in funding</div>
+                                        <div>• 500+ team members led</div>
+                                        <div>• 10M+ customers served</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Core Team Section -->
+                <div class="mb-16">
+                    <h3 class="text-2xl font-bold text-blue-600 mb-8 text-center">💼 Core Leadership Team</h3>
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                        <!-- Rohit Kumar -->
+                        <div class="bg-gradient-to-br from-blue-50 to-cyan-50 p-6 rounded-xl shadow-lg">
+                            <div class="flex items-start space-x-4 mb-4">
+                                <div class="w-16 h-16 bg-gradient-to-br from-blue-500 to-cyan-600 rounded-full flex items-center justify-center text-white text-lg font-bold flex-shrink-0">
+                                    RK
+                                </div>
+                                <div>
+                                    <h4 class="text-xl font-bold text-gray-800">Rohit Kumar</h4>
+                                    <p class="text-blue-600 font-semibold">Chief Technology Officer</p>
+                                </div>
+                            </div>
+                            
+                            <div class="space-y-4">
+                                <div>
+                                    <h5 class="font-bold text-gray-700 mb-1">🎯 Role & Expertise</h5>
+                                    <p class="text-gray-600 text-sm">Technology architect and full-stack development expert leading PinkShop's technical innovation, AI integration, and scalable architecture development.</p>
+                                </div>
+                                
+                                <div>
+                                    <h5 class="font-bold text-gray-700 mb-1">🛠️ Technical Skills</h5>
+                                    <div class="flex flex-wrap gap-1 text-xs">
+                                        <span class="bg-blue-100 text-blue-800 px-2 py-1 rounded">React.js</span>
+                                        <span class="bg-blue-100 text-blue-800 px-2 py-1 rounded">Node.js</span>
+                                        <span class="bg-blue-100 text-blue-800 px-2 py-1 rounded">AWS</span>
+                                        <span class="bg-blue-100 text-blue-800 px-2 py-1 rounded">AI/ML</span>
+                                        <span class="bg-blue-100 text-blue-800 px-2 py-1 rounded">Microservices</span>
+                                    </div>
+                                </div>
+                                
+                                <div>
+                                    <h5 class="font-bold text-gray-700 mb-1">🏆 Achievements</h5>
+                                    <ul class="text-gray-600 text-xs space-y-1">
+                                        <li>• Built systems handling 10M+ daily transactions</li>
+                                        <li>• Led 50+ developer team</li>
+                                        <li>• 8+ years in e-commerce tech</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Juhi Kumari -->
+                        <div class="bg-gradient-to-br from-rose-50 to-pink-50 p-6 rounded-xl shadow-lg">
+                            <div class="flex items-start space-x-4 mb-4">
+                                <div class="w-16 h-16 bg-gradient-to-br from-rose-500 to-pink-600 rounded-full flex items-center justify-center text-white text-lg font-bold flex-shrink-0">
+                                    JK
+                                </div>
+                                <div>
+                                    <h4 class="text-xl font-bold text-gray-800">Juhi Kumari</h4>
+                                    <p class="text-rose-600 font-semibold">Chief Marketing Officer</p>
+                                </div>
+                            </div>
+                            
+                            <div class="space-y-4">
+                                <div>
+                                    <h5 class="font-bold text-gray-700 mb-1">🎯 Role & Expertise</h5>
+                                    <p class="text-gray-600 text-sm">Creative strategist leading brand building, digital marketing campaigns, and customer engagement through innovative storytelling and data-driven approaches.</p>
+                                </div>
+                                
+                                <div>
+                                    <h5 class="font-bold text-gray-700 mb-1">🎨 Creative Skills</h5>
+                                    <div class="flex flex-wrap gap-1 text-xs">
+                                        <span class="bg-rose-100 text-rose-800 px-2 py-1 rounded">Brand Strategy</span>
+                                        <span class="bg-rose-100 text-rose-800 px-2 py-1 rounded">Digital Marketing</span>
+                                        <span class="bg-rose-100 text-rose-800 px-2 py-1 rounded">Content Creation</span>
+                                        <span class="bg-rose-100 text-rose-800 px-2 py-1 rounded">Social Media</span>
+                                    </div>
+                                </div>
+                                
+                                <div>
+                                    <h5 class="font-bold text-gray-700 mb-1">🏆 Achievements</h5>
+                                    <ul class="text-gray-600 text-xs space-y-1">
+                                        <li>• 300% increase in brand awareness</li>
+                                        <li>• 5M+ social media followers</li>
+                                        <li>• Award-winning campaigns</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Operations Team Section -->
+                <div class="mb-16">
+                    <h3 class="text-2xl font-bold text-green-600 mb-8 text-center">⚙️ Operations & Growth Team</h3>
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                        <!-- Chandra Shekhar -->
+                        <div class="bg-gradient-to-br from-green-50 to-emerald-50 p-6 rounded-xl shadow-lg">
+                            <div class="flex items-start space-x-4 mb-4">
+                                <div class="w-16 h-16 bg-gradient-to-br from-green-500 to-emerald-600 rounded-full flex items-center justify-center text-white text-lg font-bold flex-shrink-0">
+                                    CS
+                                </div>
+                                <div>
+                                    <h4 class="text-xl font-bold text-gray-800">Chandra Shekhar</h4>
+                                    <p class="text-green-600 font-semibold">Chief Operations Officer</p>
+                                </div>
+                            </div>
+                            
+                            <div class="space-y-4">
+                                <div>
+                                    <h5 class="font-bold text-gray-700 mb-1">🎯 Role & Expertise</h5>
+                                    <p class="text-gray-600 text-sm">Operations excellence expert ensuring seamless supply chain management, vendor relationships, and business growth strategies for sustainable expansion.</p>
+                                </div>
+                                
+                                <div>
+                                    <h5 class="font-bold text-gray-700 mb-1">📊 Core Competencies</h5>
+                                    <div class="flex flex-wrap gap-1 text-xs">
+                                        <span class="bg-green-100 text-green-800 px-2 py-1 rounded">Supply Chain</span>
+                                        <span class="bg-green-100 text-green-800 px-2 py-1 rounded">Logistics</span>
+                                        <span class="bg-green-100 text-green-800 px-2 py-1 rounded">Vendor Management</span>
+                                        <span class="bg-green-100 text-green-800 px-2 py-1 rounded">Process Optimization</span>
+                                    </div>
+                                </div>
+                                
+                                <div>
+                                    <h5 class="font-bold text-gray-700 mb-1">🏆 Key Results</h5>
+                                    <ul class="text-gray-600 text-xs space-y-1">
+                                        <li>• 40% reduction in delivery time</li>
+                                        <li>• 1000+ vendor partnerships</li>
+                                        <li>• 99.5% order accuracy rate</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Ravi Kumar -->
+                        <div class="bg-gradient-to-br from-amber-50 to-orange-50 p-6 rounded-xl shadow-lg">
+                            <div class="flex items-start space-x-4 mb-4">
+                                <div class="w-16 h-16 bg-gradient-to-br from-amber-500 to-orange-600 rounded-full flex items-center justify-center text-white text-lg font-bold flex-shrink-0">
+                                    RV
+                                </div>
+                                <div>
+                                    <h4 class="text-xl font-bold text-gray-800">Ravi Kumar</h4>
+                                    <p class="text-amber-600 font-semibold">Chief Financial Officer</p>
+                                </div>
+                            </div>
+                            
+                            <div class="space-y-4">
+                                <div>
+                                    <h5 class="font-bold text-gray-700 mb-1">🎯 Role & Expertise</h5>
+                                    <p class="text-gray-600 text-sm">Financial strategist managing company's financial health, investor relations, and funding strategies while ensuring sustainable growth and fiscal responsibility.</p>
+                                </div>
+                                
+                                <div>
+                                    <h5 class="font-bold text-gray-700 mb-1">💰 Financial Expertise</h5>
+                                    <div class="flex flex-wrap gap-1 text-xs">
+                                        <span class="bg-amber-100 text-amber-800 px-2 py-1 rounded">Financial Planning</span>
+                                        <span class="bg-amber-100 text-amber-800 px-2 py-1 rounded">Investment Strategy</span>
+                                        <span class="bg-amber-100 text-amber-800 px-2 py-1 rounded">Risk Management</span>
+                                        <span class="bg-amber-100 text-amber-800 px-2 py-1 rounded">Fundraising</span>
+                                    </div>
+                                </div>
+                                
+                                <div>
+                                    <h5 class="font-bold text-gray-700 mb-1">🏆 Financial Milestones</h5>
+                                    <ul class="text-gray-600 text-xs space-y-1">
+                                        <li>• Raised ₹200Cr+ in funding</li>
+                                        <li>• 150% revenue growth YoY</li>
+                                        <li>• Achieved profitability in 18 months</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Customer Experience Team -->
+                <div class="mb-8">
+                    <h3 class="text-2xl font-bold text-purple-600 mb-8 text-center">🤝 Customer Experience & Community</h3>
+                    <div class="bg-gradient-to-br from-purple-50 to-indigo-50 p-8 rounded-xl shadow-lg">
+                        <div class="flex flex-col lg:flex-row items-center lg:items-start space-y-6 lg:space-y-0 lg:space-x-8">
+                            <div class="w-32 h-32 bg-gradient-to-br from-purple-500 to-indigo-600 rounded-full flex items-center justify-center text-white text-2xl font-bold flex-shrink-0">
+                                SK
+                            </div>
+                            <div class="flex-1 text-center lg:text-left">
+                                <h4 class="text-2xl font-bold text-gray-800 mb-2">Sonu Kumar</h4>
+                                <p class="text-purple-600 font-semibold text-lg mb-4">Head of Customer Experience & Community</p>
+                                
+                                <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
+                                    <div>
+                                        <h5 class="font-bold text-gray-700 mb-2">🎯 Customer Focus</h5>
+                                        <p class="text-gray-600 text-sm">Leading customer support excellence with 24/7 assistance, personalized service, and proactive problem resolution to ensure every customer feels valued and heard.</p>
+                                    </div>
+                                    <div>
+                                        <h5 class="font-bold text-gray-700 mb-2">🌟 Community Building</h5>
+                                        <p class="text-gray-600 text-sm">Building strong relationships with customers, sellers, and partners through engagement programs, feedback systems, and community events that foster loyalty and trust.</p>
+                                    </div>
+                                    <div>
+                                        <h5 class="font-bold text-gray-700 mb-2">📈 Experience Innovation</h5>
+                                        <p class="text-gray-600 text-sm">Continuously improving user experience through data analysis, customer feedback, and innovative solutions that make shopping more enjoyable and seamless.</p>
+                                    </div>
+                                </div>
+                                
+                                <div class="grid grid-cols-2 md:grid-cols-4 gap-4 text-center">
+                                    <div class="bg-white p-3 rounded-lg">
+                                        <div class="text-2xl font-bold text-purple-600">98%</div>
+                                        <div class="text-xs text-gray-600">Customer Satisfaction</div>
+                                    </div>
+                                    <div class="bg-white p-3 rounded-lg">
+                                        <div class="text-2xl font-bold text-purple-600">2M+</div>
+                                        <div class="text-xs text-gray-600">Happy Customers</div>
+                                    </div>
+                                    <div class="bg-white p-3 rounded-lg">
+                                        <div class="text-2xl font-bold text-purple-600">24/7</div>
+                                        <div class="text-xs text-gray-600">Support Available</div>
+                                    </div>
+                                    <div class="bg-white p-3 rounded-lg">
+                                        <div class="text-2xl font-bold text-purple-600">5★</div>
+                                        <div class="text-xs text-gray-600">Average Rating</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Shopping Cart Sidebar -->
+    <div id="cart-sidebar" class="fixed right-0 top-0 h-full w-96 bg-white shadow-2xl transform translate-x-full transition-transform duration-300 z-50">
+        <div class="p-6 border-b">
+            <div class="flex justify-between items-center">
+                <h3 class="text-xl font-bold">Shopping Cart</h3>
+                <button onclick="toggleCart()" class="text-gray-500 hover:text-gray-700">
+                    <i class="fas fa-times text-xl"></i>
+                </button>
+            </div>
+        </div>
+        <div class="p-6 flex-1 overflow-y-auto" id="cart-items">
+            <p class="text-gray-500 text-center">Your cart is empty</p>
+        </div>
+        <div class="p-6 border-t">
+            <div class="flex justify-between items-center mb-4">
+                <span class="text-lg font-semibold">Total: </span>
+                <span class="text-xl font-bold text-pink-600" id="cart-total">₹0</span>
+            </div>
+            <button class="w-full bg-pink-500 text-white py-3 rounded-lg font-semibold hover:bg-pink-600 transition-colors">
+                Proceed to Checkout
+            </button>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white py-12 transition-all duration-300">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-6 gap-8">
+                <!-- Company Info -->
+                <div class="lg:col-span-2">
+                    <h3 class="text-xl font-bold mb-4 gradient-bg bg-clip-text text-transparent">🛍️ PinkShop</h3>
+                    <p class="text-gray-300 mb-4">Redefining E-Commerce with Innovation & Passion. Where shopping meets trust, innovation meets experience.</p>
+                    <div class="flex space-x-4 mb-4">
+                        <a href="#" class="text-gray-300 hover:text-pink-400 text-xl"><i class="fab fa-facebook"></i></a>
+                        <a href="#" class="text-gray-300 hover:text-pink-400 text-xl"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="text-gray-300 hover:text-pink-400 text-xl"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="text-gray-300 hover:text-pink-400 text-xl"><i class="fab fa-youtube"></i></a>
+                        <a href="#" class="text-gray-300 hover:text-pink-400 text-xl"><i class="fab fa-linkedin"></i></a>
+                    </div>
+                    <div class="text-gray-300 text-sm">
+                        <p><i class="fas fa-phone mr-2"></i> +91 98765 43210</p>
+                        <p><i class="fas fa-envelope mr-2"></i> support@pinkshop.com</p>
+                        <p><i class="fas fa-map-marker-alt mr-2"></i> Mumbai, Maharashtra, India</p>
+                    </div>
+                </div>
+
+                <!-- Categories -->
+                <div>
+                    <h4 class="text-lg font-semibold mb-4">Categories</h4>
+                    <ul class="space-y-2 text-gray-300 text-sm">
+                        <li><a href="#" class="hover:text-pink-400">Electronics</a></li>
+                        <li><a href="#" class="hover:text-pink-400">Fashion</a></li>
+                        <li><a href="#" class="hover:text-pink-400">Home & Kitchen</a></li>
+                        <li><a href="#" class="hover:text-pink-400">Beauty & Care</a></li>
+                        <li><a href="#" class="hover:text-pink-400">Sports & Fitness</a></li>
+                        <li><a href="#" class="hover:text-pink-400">Books & Media</a></li>
+                        <li><a href="#" class="hover:text-pink-400">Local Artisans</a></li>
+                        <li><a href="#" class="hover:text-pink-400">Groceries</a></li>
+                    </ul>
+                </div>
+
+                <!-- Customer Service -->
+                <div>
+                    <h4 class="text-lg font-semibold mb-4">Customer Care</h4>
+                    <ul class="space-y-2 text-gray-300 text-sm">
+                        <li><a href="#" class="hover:text-pink-400">Help Center</a></li>
+                        <li><a href="#" class="hover:text-pink-400">Track Order</a></li>
+                        <li><a href="#" class="hover:text-pink-400">Returns & Refunds</a></li>
+                        <li><a href="#" class="hover:text-pink-400">Shipping Info</a></li>
+                        <li><a href="#" class="hover:text-pink-400">Size Guide</a></li>
+                        <li><a href="#" class="hover:text-pink-400">Contact Us</a></li>
+                        <li><a href="#" class="hover:text-pink-400">Live Chat</a></li>
+                        <li><a href="#" class="hover:text-pink-400">FAQ</a></li>
+                    </ul>
+                </div>
+
+                <!-- Seller & Business -->
+                <div>
+                    <h4 class="text-lg font-semibold mb-4">Sell on PinkShop</h4>
+                    <ul class="space-y-2 text-gray-300 text-sm">
+                        <li><a href="#" class="hover:text-pink-400">Become a Seller</a></li>
+                        <li><a href="#" class="hover:text-pink-400">Seller Dashboard</a></li>
+                        <li><a href="#" class="hover:text-pink-400">Seller Support</a></li>
+                        <li><a href="#" class="hover:text-pink-400">Bulk Orders</a></li>
+                        <li><a href="#" class="hover:text-pink-400">Advertise</a></li>
+                        <li><a href="#" class="hover:text-pink-400">Affiliate Program</a></li>
+                        <li><a href="#" class="hover:text-pink-400">API Integration</a></li>
+                        <li><a href="#" class="hover:text-pink-400">Business Solutions</a></li>
+                    </ul>
+                </div>
+
+                <!-- Company & Legal -->
+                <div>
+                    <h4 class="text-lg font-semibold mb-4">Company</h4>
+                    <ul class="space-y-2 text-gray-300 text-sm">
+                        <li><a href="#" class="hover:text-pink-400">About Us</a></li>
+                        <li><a href="#" class="hover:text-pink-400">Our Team</a></li>
+                        <li><a href="#" class="hover:text-pink-400">Careers</a></li>
+                        <li><a href="#" class="hover:text-pink-400">Press & Media</a></li>
+                        <li><a href="#" class="hover:text-pink-400">Investor Relations</a></li>
+                        <li><a href="#" class="hover:text-pink-400">Sustainability</a></li>
+                        <li><a href="#" class="hover:text-pink-400">Privacy Policy</a></li>
+                        <li><a href="#" class="hover:text-pink-400">Terms of Service</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Payment & Security -->
+            <div class="border-t border-gray-700 mt-8 pt-8">
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-6">
+                    <div>
+                        <h5 class="font-semibold mb-3">Payment Methods</h5>
+                        <div class="flex space-x-3 text-2xl">
+                            <i class="fab fa-cc-visa text-blue-500"></i>
+                            <i class="fab fa-cc-mastercard text-red-500"></i>
+                            <i class="fab fa-cc-paypal text-blue-400"></i>
+                            <i class="fas fa-university text-green-500"></i>
+                            <span class="text-sm bg-orange-500 px-2 py-1 rounded">UPI</span>
+                        </div>
+                    </div>
+                    <div>
+                        <h5 class="font-semibold mb-3">Security & Trust</h5>
+                        <div class="flex space-x-3 text-sm">
+                            <span class="bg-green-600 px-2 py-1 rounded">SSL Secured</span>
+                            <span class="bg-blue-600 px-2 py-1 rounded">PCI Compliant</span>
+                            <span class="bg-purple-600 px-2 py-1 rounded">ISO Certified</span>
+                        </div>
+                    </div>
+                    <div>
+                        <h5 class="font-semibold mb-3">Download App</h5>
+                        <div class="flex space-x-3">
+                            <a href="#" class="bg-black px-3 py-2 rounded text-xs">
+                                <i class="fab fa-apple mr-1"></i> App Store
+                            </a>
+                            <a href="#" class="bg-black px-3 py-2 rounded text-xs">
+                                <i class="fab fa-google-play mr-1"></i> Play Store
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="text-center border-t border-gray-700 pt-6">
+                    <p class="text-gray-300 text-sm mb-2">© 2024 PinkShop Private Limited. All rights reserved.</p>
+                    <p class="text-gray-400 text-xs">Built with ❤️ by the PinkShop Team | CIN: U74999MH2024PTC123456 | Registered Office: Mumbai, Maharashtra, India</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Sample products data with multiple real images
+        const products = [
+            {
+                id: 1,
+                name: "Wireless Bluetooth Headphones",
+                price: 2999,
+                originalPrice: 4999,
+                rating: 4.5,
+                reviews: 1250,
+                images: [
+                    "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=500&h=500&fit=crop",
+                    "https://images.unsplash.com/photo-1484704849700-f032a568e944?w=500&h=500&fit=crop",
+                    "https://images.unsplash.com/photo-1583394838336-acd977736f90?w=500&h=500&fit=crop",
+                    "https://images.unsplash.com/photo-1572569511254-d8f925fe2cbb?w=500&h=500&fit=crop",
+                    "https://images.unsplash.com/photo-1546435770-a3e426bf472b?w=500&h=500&fit=crop"
+                ],
+                category: "Electronics",
+                delivery: "Same Day"
+            },
+            {
+                id: 2,
+                name: "Cotton Casual T-Shirt",
+                price: 599,
+                originalPrice: 999,
+                rating: 4.2,
+                reviews: 890,
+                images: [
+                    "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=500&h=500&fit=crop",
+                    "https://images.unsplash.com/photo-1583743814966-8936f37f4678?w=500&h=500&fit=crop",
+                    "https://images.unsplash.com/photo-1576566588028-4147f3842f27?w=500&h=500&fit=crop",
+                    "https://images.unsplash.com/photo-1562157873-818bc0726f68?w=500&h=500&fit=crop",
+                    "https://images.unsplash.com/photo-1571945153237-4929e783af4a?w=500&h=500&fit=crop"
+                ],
+                category: "Fashion",
+                delivery: "Next Day"
+            },
+            {
+                id: 3,
+                name: "Smart Fitness Watch",
+                price: 8999,
+                originalPrice: 12999,
+                rating: 4.7,
+                reviews: 2100,
+                images: [
+                    "https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=500&h=500&fit=crop",
+                    "https://images.unsplash.com/photo-1551698618-1dfe5d97d256?w=500&h=500&fit=crop",
+                    "https://images.unsplash.com/photo-1434493789847-2f02dc6ca35d?w=500&h=500&fit=crop",
+                    "https://images.unsplash.com/photo-1508685096489-7aacd43bd3b1?w=500&h=500&fit=crop",
+                    "https://images.unsplash.com/photo-1579586337278-3f436f25d4d6?w=500&h=500&fit=crop"
+                ],
+                category: "Electronics",
+                delivery: "Same Day"
+            },
+            {
+                id: 4,
+                name: "Organic Face Cream",
+                price: 1299,
+                originalPrice: 1899,
+                rating: 4.4,
+                reviews: 650,
+                images: [
+                    "https://images.unsplash.com/photo-1556228578-8c89e6adf883?w=500&h=500&fit=crop",
+                    "https://images.unsplash.com/photo-1570194065650-d99fb4bedf0a?w=500&h=500&fit=crop",
+                    "https://images.unsplash.com/photo-1596755389378-c31d21fd1273?w=500&h=500&fit=crop",
+                    "https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=500&h=500&fit=crop",
+                    "https://images.unsplash.com/photo-1598300042247-d088f8ab3a91?w=500&h=500&fit=crop"
+                ],
+                category: "Beauty",
+                delivery: "Next Day"
+            },
+            {
+                id: 5,
+                name: "Handcrafted Wooden Bowl",
+                price: 899,
+                originalPrice: 1299,
+                rating: 4.8,
+                reviews: 320,
+                images: [
+                    "https://images.unsplash.com/photo-1578662996442-48f60103fc96?w=500&h=500&fit=crop",
+                    "https://images.unsplash.com/photo-1586023492125-27b2c045efd7?w=500&h=500&fit=crop",
+                    "https://images.unsplash.com/photo-1610701596007-11502861dcfa?w=500&h=500&fit=crop",
+                    "https://images.unsplash.com/photo-1584464491033-06628f3a6b7b?w=500&h=500&fit=crop",
+                    "https://images.unsplash.com/photo-1565193566173-7a0ee3dbe261?w=500&h=500&fit=crop"
+                ],
+                category: "Local Artisan",
+                delivery: "2-3 Days"
+            },
+            {
+                id: 6,
+                name: "Running Shoes",
+                price: 3499,
+                originalPrice: 5999,
+                rating: 4.6,
+                reviews: 1800,
+                images: [
+                    "https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=500&h=500&fit=crop",
+                    "https://images.unsplash.com/photo-1549298916-b41d501d3772?w=500&h=500&fit=crop",
+                    "https://images.unsplash.com/photo-1595950653106-6c9ebd614d3a?w=500&h=500&fit=crop",
+                    "https://images.unsplash.com/photo-1606107557195-0e29a4b5b4aa?w=500&h=500&fit=crop",
+                    "https://images.unsplash.com/photo-1551107696-a4b0c5a0d9a2?w=500&h=500&fit=crop"
+                ],
+                category: "Sports",
+                delivery: "Same Day"
+            },
+            {
+                id: 7,
+                name: "Smartphone",
+                price: 15999,
+                originalPrice: 19999,
+                rating: 4.3,
+                reviews: 3200,
+                images: [
+                    "https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=500&h=500&fit=crop",
+                    "https://images.unsplash.com/photo-1592750475338-74b7b21085ab?w=500&h=500&fit=crop",
+                    "https://images.unsplash.com/photo-1598300042247-d088f8ab3a91?w=500&h=500&fit=crop",
+                    "https://images.unsplash.com/photo-1574944985070-8f3ebc6b79d2?w=500&h=500&fit=crop",
+                    "https://images.unsplash.com/photo-1601784551446-20c9e07cdbdb?w=500&h=500&fit=crop"
+                ],
+                category: "Electronics",
+                delivery: "Same Day"
+            },
+            {
+                id: 8,
+                name: "Women's Handbag",
+                price: 2499,
+                originalPrice: 3999,
+                rating: 4.5,
+                reviews: 890,
+                images: [
+                    "https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=500&h=500&fit=crop",
+                    "https://images.unsplash.com/photo-1584917865442-de89df76afd3?w=500&h=500&fit=crop",
+                    "https://images.unsplash.com/photo-1548036328-c9fa89d128fa?w=500&h=500&fit=crop",
+                    "https://images.unsplash.com/photo-1590874103328-eac38a683ce7?w=500&h=500&fit=crop",
+                    "https://images.unsplash.com/photo-1594633312681-425c7b97ccd1?w=500&h=500&fit=crop"
+                ],
+                category: "Fashion",
+                delivery: "Next Day"
+            },
+            {
+                id: 9,
+                name: "Coffee Maker",
+                price: 4999,
+                originalPrice: 7999,
+                rating: 4.4,
+                reviews: 1100,
+                images: [
+                    "https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=500&h=500&fit=crop",
+                    "https://images.unsplash.com/photo-1559056199-641a0ac8b55e?w=500&h=500&fit=crop",
+                    "https://images.unsplash.com/photo-1610889556528-9a770e32642f?w=500&h=500&fit=crop",
+                    "https://images.unsplash.com/photo-1572442388796-11668a67e53d?w=500&h=500&fit=crop",
+                    "https://images.unsplash.com/photo-1606890737304-57a1ca8a5b62?w=500&h=500&fit=crop"
+                ],
+                category: "Home & Kitchen",
+                delivery: "Same Day"
+            }
+        ];
+
+        let cart = [];
+        let isDarkMode = false;
+        let filteredProducts = [...products];
+        let activeFilters = {
+            price: [],
+            category: [],
+            rating: []
+        };
+
+        // Apply filters
+        function applyFilters() {
+            const checkboxes = document.querySelectorAll('input[type="checkbox"][data-filter]');
+            
+            // Reset active filters
+            activeFilters = {
+                price: [],
+                category: [],
+                rating: []
+            };
+            
+            // Collect active filters
+            checkboxes.forEach(checkbox => {
+                if (checkbox.checked) {
+                    const filterType = checkbox.getAttribute('data-filter');
+                    const filterValue = checkbox.getAttribute('data-value');
+                    activeFilters[filterType].push(filterValue);
+                }
+            });
+            
+            // Filter products
+            filteredProducts = products.filter(product => {
+                // Price filter
+                if (activeFilters.price.length > 0) {
+                    const priceMatch = activeFilters.price.some(priceRange => {
+                        const [min, max] = priceRange.split('-').map(Number);
+                        return product.price >= min && product.price <= max;
+                    });
+                    if (!priceMatch) return false;
+                }
+                
+                // Category filter
+                if (activeFilters.category.length > 0) {
+                    if (!activeFilters.category.includes(product.category)) return false;
+                }
+                
+                // Rating filter
+                if (activeFilters.rating.length > 0) {
+                    const ratingMatch = activeFilters.rating.some(minRating => {
+                        return product.rating >= parseInt(minRating);
+                    });
+                    if (!ratingMatch) return false;
+                }
+                
+                return true;
+            });
+            
+            loadProducts();
+        }
+
+        // Load products
+        function loadProducts() {
+            const grid = document.getElementById('products-grid');
+            const productsToShow = filteredProducts.length > 0 ? filteredProducts : products;
+            
+            if (productsToShow.length === 0) {
+                grid.innerHTML = '<div class="col-span-full text-center py-12"><p class="text-gray-500 text-lg">No products found matching your filters.</p><button onclick="clearAllFilters()" class="mt-4 bg-pink-500 text-white px-6 py-2 rounded-lg hover:bg-pink-600">Clear All Filters</button></div>';
+                return;
+            }
+            
+            grid.innerHTML = productsToShow.map(product => `
+                <div class="bg-white rounded-lg shadow-md overflow-hidden hover-scale transition-all duration-300">
+                    <div class="relative cursor-pointer" onclick="showProductModal(${product.id})">
+                        <img src="${product.images[0]}" alt="${product.name}" class="w-full h-48 object-cover" onerror="this.src=''; this.alt='Image failed to load'; this.style.display='none';">
+                        <div class="absolute top-2 right-2 bg-red-500 text-white px-2 py-1 rounded text-xs font-bold">
+                            ${Math.round(((product.originalPrice - product.price) / product.originalPrice) * 100)}% OFF
+                        </div>
+                        <div class="absolute top-2 left-2 bg-blue-500 text-white px-2 py-1 rounded text-xs font-bold">
+                            <i class="fas fa-images mr-1"></i> ${product.images.length} Photos
+                        </div>
+                        <div class="absolute inset-0 bg-black bg-opacity-0 hover:bg-opacity-20 transition-all duration-300 flex items-center justify-center">
+                            <div class="text-white opacity-0 hover:opacity-100 transition-opacity duration-300">
+                                <i class="fas fa-eye text-2xl"></i>
+                                <p class="text-sm mt-2">Quick View</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="p-4">
+                        <h3 class="text-lg font-semibold mb-2 text-gray-800 cursor-pointer hover:text-pink-600" onclick="showProductModal(${product.id})">${product.name}</h3>
+                        <div class="flex items-center justify-center mb-2">
+                            <span class="text-yellow-500">${'★'.repeat(Math.floor(product.rating))}</span>
+                            <span class="text-gray-300">${'★'.repeat(5 - Math.floor(product.rating))}</span>
+                            <span class="text-sm text-gray-600 ml-2">(${product.reviews})</span>
+                        </div>
+                        <div class="mb-3">
+                            <span class="text-2xl font-bold text-pink-600">₹${product.price}</span>
+                            <span class="text-sm text-gray-500 line-through ml-2">₹${product.originalPrice}</span>
+                        </div>
+                        <div class="text-sm text-green-600 mb-4">
+                            <i class="fas fa-shipping-fast"></i> ${product.delivery} Delivery
+                        </div>
+                        <div class="flex space-x-2">
+                            <button onclick="addToCart(${product.id})" 
+                                    class="flex-1 bg-pink-500 text-white py-2 rounded-lg hover:bg-pink-600 transition-colors font-semibold">
+                                Add to Cart
+                            </button>
+                            <button onclick="showProductModal(${product.id})" 
+                                    class="bg-gray-500 text-white px-4 py-2 rounded-lg hover:bg-gray-600 transition-colors">
+                                <i class="fas fa-eye"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // Add to cart
+        function addToCart(productId) {
+            const product = products.find(p => p.id === productId);
+            const existingItem = cart.find(item => item.id === productId);
+            
+            if (existingItem) {
+                existingItem.quantity += 1;
+            } else {
+                cart.push({...product, quantity: 1});
+            }
+            
+            updateCartUI();
+            showNotification('Product added to cart!');
+        }
+
+        // Update cart UI
+        function updateCartUI() {
+            const cartCount = document.getElementById('cart-count');
+            const cartItems = document.getElementById('cart-items');
+            const cartTotal = document.getElementById('cart-total');
+            
+            const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
+            const totalPrice = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+            
+            cartCount.textContent = totalItems;
+            cartTotal.textContent = `₹${totalPrice}`;
+            
+            if (cart.length === 0) {
+                cartItems.innerHTML = '<p class="text-gray-500 text-center">Your cart is empty</p>';
+            } else {
+                cartItems.innerHTML = cart.map(item => `
+                    <div class="flex items-center justify-between mb-4 p-3 border rounded-lg">
+                        <div class="flex items-center">
+                            <span class="text-2xl mr-3">${item.image}</span>
+                            <div>
+                                <h4 class="font-semibold text-sm">${item.name}</h4>
+                                <p class="text-pink-600 font-bold">₹${item.price}</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center">
+                            <button onclick="updateQuantity(${item.id}, -1)" class="bg-gray-200 px-2 py-1 rounded">-</button>
+                            <span class="mx-2">${item.quantity}</span>
+                            <button onclick="updateQuantity(${item.id}, 1)" class="bg-gray-200 px-2 py-1 rounded">+</button>
+                        </div>
+                    </div>
+                `).join('');
+            }
+        }
+
+        // Update quantity
+        function updateQuantity(productId, change) {
+            const item = cart.find(item => item.id === productId);
+            if (item) {
+                item.quantity += change;
+                if (item.quantity <= 0) {
+                    cart = cart.filter(item => item.id !== productId);
+                }
+                updateCartUI();
+            }
+        }
+
+        // Toggle cart
+        function toggleCart() {
+            const sidebar = document.getElementById('cart-sidebar');
+            sidebar.classList.toggle('translate-x-full');
+        }
+
+        // Toggle dark mode
+        function toggleDarkMode() {
+            isDarkMode = !isDarkMode;
+            const body = document.getElementById('body');
+            const themeIcon = document.getElementById('theme-icon');
+            
+            if (isDarkMode) {
+                body.classList.add('dark-mode');
+                themeIcon.className = 'fas fa-sun text-yellow-500';
+            } else {
+                body.classList.remove('dark-mode');
+                themeIcon.className = 'fas fa-moon text-gray-600';
+            }
+        }
+
+        // Voice search
+        function startVoiceSearch() {
+            if ('webkitSpeechRecognition' in window) {
+                const recognition = new webkitSpeechRecognition();
+                recognition.continuous = false;
+                recognition.interimResults = false;
+                recognition.lang = 'en-US';
+                
+                recognition.start();
+                
+                recognition.onresult = function(event) {
+                    const transcript = event.results[0][0].transcript;
+                    document.querySelector('input[type="text"]').value = transcript;
+                    showNotification(`Voice search: "${transcript}"`);
+                };
+                
+                recognition.onerror = function(event) {
+                    showNotification('Voice search not available');
+                };
+            } else {
+                showNotification('Voice search not supported in this browser');
+            }
+        }
+
+        // Show notification
+        function showNotification(message) {
+            const notification = document.createElement('div');
+            notification.className = 'fixed top-4 right-4 bg-green-500 text-white px-6 py-3 rounded-lg shadow-lg z-50';
+            notification.textContent = message;
+            document.body.appendChild(notification);
+            
+            setTimeout(() => {
+                notification.remove();
+            }, 3000);
+        }
+
+        // Authentication functions
+        function showAuthModal(type) {
+            const modal = document.getElementById('auth-modal');
+            const title = document.getElementById('auth-title');
+            const loginForm = document.getElementById('login-form');
+            const signupForm = document.getElementById('signup-form');
+            const otpForm = document.getElementById('otp-form');
+            
+            modal.classList.remove('hidden');
+            otpForm.classList.add('hidden');
+            
+            if (type === 'login') {
+                title.textContent = 'Login';
+                loginForm.classList.remove('hidden');
+                signupForm.classList.add('hidden');
+            } else {
+                title.textContent = 'Sign Up';
+                loginForm.classList.add('hidden');
+                signupForm.classList.remove('hidden');
+            }
+        }
+
+        function closeAuthModal() {
+            document.getElementById('auth-modal').classList.add('hidden');
+        }
+
+        function handleLogin(event) {
+            event.preventDefault();
+            showNotification('Login successful! Welcome to PinkShop');
+            closeAuthModal();
+        }
+
+        function handleSignup(event) {
+            event.preventDefault();
+            const title = document.getElementById('auth-title');
+            const signupForm = document.getElementById('signup-form');
+            const otpForm = document.getElementById('otp-form');
+            
+            title.textContent = 'Verify Mobile Number';
+            signupForm.classList.add('hidden');
+            otpForm.classList.remove('hidden');
+            
+            showNotification('OTP sent to your mobile number');
+        }
+
+        function handleOTP(event) {
+            event.preventDefault();
+            showNotification('Account created successfully! Welcome to PinkShop');
+            closeAuthModal();
+        }
+
+        function resendOTP() {
+            showNotification('OTP resent to your mobile number');
+        }
+
+        // Product modal functions
+        function showProductModal(productId) {
+            const product = products.find(p => p.id === productId);
+            const modal = document.getElementById('product-modal');
+            const title = document.getElementById('product-modal-title');
+            const mainImage = document.getElementById('main-product-image');
+            const thumbnails = document.getElementById('product-thumbnails');
+            const details = document.getElementById('product-details');
+            
+            title.textContent = product.name;
+            mainImage.src = product.images[0];
+            mainImage.alt = product.name;
+            
+            // Load thumbnails
+            thumbnails.innerHTML = product.images.map((image, index) => `
+                <div class="cursor-pointer border-2 border-gray-200 rounded-lg overflow-hidden hover:border-pink-500 transition-colors ${index === 0 ? 'border-pink-500' : ''}" onclick="changeMainImage('${image}', this)">
+                    <img src="${image}" alt="${product.name} ${index + 1}" class="w-full h-16 object-cover" onerror="this.src=''; this.alt='Image failed to load'; this.style.display='none';">
+                </div>
+            `).join('');
+            
+            // Load product details
+            details.innerHTML = `
+                <div class="space-y-4">
+                    <div>
+                        <h3 class="text-2xl font-bold text-gray-800 mb-2">${product.name}</h3>
+                        <div class="flex items-center mb-4">
+                            <span class="text-yellow-500 text-lg">${'★'.repeat(Math.floor(product.rating))}</span>
+                            <span class="text-gray-300 text-lg">${'★'.repeat(5 - Math.floor(product.rating))}</span>
+                            <span class="text-gray-600 ml-2">(${product.reviews} reviews)</span>
+                        </div>
+                    </div>
+                    
+                    <div class="border-b pb-4">
+                        <div class="flex items-center space-x-4 mb-2">
+                            <span class="text-3xl font-bold text-pink-600">₹${product.price}</span>
+                            <span class="text-lg text-gray-500 line-through">₹${product.originalPrice}</span>
+                            <span class="bg-red-500 text-white px-2 py-1 rounded text-sm font-bold">
+                                ${Math.round(((product.originalPrice - product.price) / product.originalPrice) * 100)}% OFF
+                            </span>
+                        </div>
+                        <p class="text-green-600 font-semibold">
+                            <i class="fas fa-shipping-fast mr-1"></i> ${product.delivery} Delivery Available
+                        </p>
+                    </div>
+                    
+                    <div class="border-b pb-4">
+                        <h4 class="font-semibold mb-2">Product Features:</h4>
+                        <ul class="text-gray-600 space-y-1 text-sm">
+                            <li><i class="fas fa-check text-green-500 mr-2"></i> Premium Quality Materials</li>
+                            <li><i class="fas fa-check text-green-500 mr-2"></i> 1 Year Warranty</li>
+                            <li><i class="fas fa-check text-green-500 mr-2"></i> Easy Returns & Exchange</li>
+                            <li><i class="fas fa-check text-green-500 mr-2"></i> Secure Payment Options</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="border-b pb-4">
+                        <h4 class="font-semibold mb-2">Quantity:</h4>
+                        <div class="flex items-center space-x-3">
+                            <button onclick="updateModalQuantity(-1)" class="bg-gray-200 px-3 py-1 rounded hover:bg-gray-300">-</button>
+                            <span id="modal-quantity" class="text-lg font-semibold">1</span>
+                            <button onclick="updateModalQuantity(1)" class="bg-gray-200 px-3 py-1 rounded hover:bg-gray-300">+</button>
+                        </div>
+                    </div>
+                    
+                    <div class="space-y-3">
+                        <button onclick="addToCartFromModal(${product.id})" class="w-full bg-pink-500 text-white py-3 rounded-lg hover:bg-pink-600 transition-colors font-semibold text-lg">
+                            <i class="fas fa-shopping-cart mr-2"></i> Add to Cart
+                        </button>
+                        <button class="w-full bg-orange-500 text-white py-3 rounded-lg hover:bg-orange-600 transition-colors font-semibold text-lg">
+                            <i class="fas fa-bolt mr-2"></i> Buy Now
+                        </button>
+                        <button class="w-full bg-gray-500 text-white py-3 rounded-lg hover:bg-gray-600 transition-colors font-semibold text-lg">
+                            <i class="fas fa-heart mr-2"></i> Add to Wishlist
+                        </button>
+                    </div>
+                </div>
+            `;
+            
+            modal.classList.remove('hidden');
+        }
+
+        function closeProductModal() {
+            document.getElementById('product-modal').classList.add('hidden');
+        }
+
+        function changeMainImage(imageSrc, thumbnail) {
+            const mainImage = document.getElementById('main-product-image');
+            mainImage.src = imageSrc;
+            
+            // Update thumbnail borders
+            const thumbnails = document.querySelectorAll('#product-thumbnails > div');
+            thumbnails.forEach(thumb => thumb.classList.remove('border-pink-500'));
+            thumbnails.forEach(thumb => thumb.classList.add('border-gray-200'));
+            thumbnail.classList.remove('border-gray-200');
+            thumbnail.classList.add('border-pink-500');
+        }
+
+        let modalQuantity = 1;
+        function updateModalQuantity(change) {
+            modalQuantity = Math.max(1, modalQuantity + change);
+            document.getElementById('modal-quantity').textContent = modalQuantity;
+        }
+
+        function addToCartFromModal(productId) {
+            const product = products.find(p => p.id === productId);
+            const existingItem = cart.find(item => item.id === productId);
+            
+            if (existingItem) {
+                existingItem.quantity += modalQuantity;
+            } else {
+                cart.push({...product, quantity: modalQuantity});
+            }
+            
+            updateCartUI();
+            showNotification(`${modalQuantity} item(s) added to cart!`);
+            modalQuantity = 1;
+            document.getElementById('modal-quantity').textContent = modalQuantity;
+        }
+
+        // Image zoom functions
+        function zoomImage(img) {
+            const zoomModal = document.getElementById('zoom-modal');
+            const zoomedImage = document.getElementById('zoomed-image');
+            
+            zoomedImage.src = img.src;
+            zoomModal.classList.remove('hidden');
+            
+            // Add zoom and pan functionality
+            let scale = 1;
+            let panning = false;
+            let pointX = 0;
+            let pointY = 0;
+            let start = { x: 0, y: 0 };
+            
+            function setTransform() {
+                zoomedImage.style.transform = `translate(${pointX}px, ${pointY}px) scale(${scale})`;
+            }
+            
+            zoomedImage.onmousedown = function(e) {
+                e.preventDefault();
+                start = { x: e.clientX - pointX, y: e.clientY - pointY };
+                panning = true;
+            }
+            
+            zoomedImage.onmousemove = function(e) {
+                e.preventDefault();
+                if (!panning) return;
+                pointX = (e.clientX - start.x);
+                pointY = (e.clientY - start.y);
+                setTransform();
+            }
+            
+            zoomedImage.onmouseup = function(e) {
+                panning = false;
+            }
+            
+            zoomedImage.onwheel = function(e) {
+                e.preventDefault();
+                let xs = (e.clientX - pointX) / scale;
+                let ys = (e.clientY - pointY) / scale;
+                let delta = (e.wheelDelta ? e.wheelDelta : -e.deltaY);
+                (delta > 0) ? (scale *= 1.2) : (scale /= 1.2);
+                scale = Math.min(Math.max(0.5, scale), 5);
+                pointX = e.clientX - xs * scale;
+                pointY = e.clientY - ys * scale;
+                setTransform();
+            }
+        }
+
+        function closeZoomModal() {
+            document.getElementById('zoom-modal').classList.add('hidden');
+        }
+
+        // Clear all filters
+        function clearAllFilters() {
+            const checkboxes = document.querySelectorAll('input[type="checkbox"][data-filter]');
+            checkboxes.forEach(checkbox => checkbox.checked = false);
+            activeFilters = { price: [], category: [], rating: [] };
+            filteredProducts = [...products];
+            loadProducts();
+        }
+
+        // Team page functions
+        function showTeamPage() {
+            document.getElementById('team-modal').classList.remove('hidden');
+        }
+
+        function closeTeamModal() {
+            document.getElementById('team-modal').classList.add('hidden');
+        }
+
+        // Settings functions
+        function showSettingsModal() {
+            document.getElementById('settings-modal').classList.remove('hidden');
+        }
+
+        function closeSettingsModal() {
+            document.getElementById('settings-modal').classList.add('hidden');
+        }
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', function() {
+            loadProducts();
+            updateCartUI();
+        });
+
+        // Close cart when clicking outside
+        document.addEventListener('click', function(event) {
+            const sidebar = document.getElementById('cart-sidebar');
+            const cartButton = event.target.closest('[onclick="toggleCart()"]');
+            
+            if (!sidebar.contains(event.target) && !cartButton && !sidebar.classList.contains('translate-x-full')) {
+                toggleCart();
+            }
+        });
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9760ebe7e20291bc',t:'MTc1NjM1MzgzNC4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
